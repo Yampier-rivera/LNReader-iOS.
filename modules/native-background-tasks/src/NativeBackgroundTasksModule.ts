@@ -18,7 +18,10 @@ export type NativeBackgroundTaskRecord = NativeBackgroundTaskSummary & {
   checkpoint?: string;
 };
 
-type NativeBackgroundTasksModule = {
+export type NativeBackgroundTasksModule = {
+  setForegroundRunner?(
+    runner: (record: NativeBackgroundTaskRecord) => Promise<void>,
+  ): void;
   getTasks(): Promise<NativeBackgroundTaskSummary[]>;
   getTask(taskId: string): Promise<NativeBackgroundTaskRecord | null>;
 

@@ -5,7 +5,7 @@
   "scripts": {
     "dev:android:release": "pnpm run generate:env:release && npx expo run:android --variant release",
     "dev:android": "pnpm run generate:env:debug && npx expo run:android --app-id com.rajarsheechatterjee.LNReader.debug",
-    "dev:ios": "npx expo run:ios",
+    "dev:ios": "pnpm run generate:env:debug && pnpm run generate:ios-reader-assets && npx expo run:ios",
     "dev:start": "npx expo start",
     "dev:clean-start": "npx expo start --clear",
     "build:release:android": "pnpm run generate:env:release && pnpm exec expo prebuild --platform android --clean --no-install && mkdir -p android/app/build/intermediates/sourcemaps/react/release && cd android && NODE_ENV=production ./gradlew :app:assembleRelease --build-cache --parallel -PreleaseAbiSplits=true",
@@ -33,7 +33,9 @@
     "check": "pnpm run format:check && pnpm run lint && pnpm run type-check",
     "prepare": "husky install",
     "nix:shell": "nix develop --extra-experimental-features nix-command --extra-experimental-features flakes",
-    "nix:emulator": "nix develop .#emulator --extra-experimental-features nix-command --extra-experimental-features flakes"
+    "nix:emulator": "nix develop .#emulator --extra-experimental-features nix-command --extra-experimental-features flakes",
+    "eas-build-post-install": "pnpm run generate:env:release && pnpm run generate:ios-reader-assets",
+    "generate:ios-reader-assets": "node scripts/generate-ios-reader-assets.cjs"
   },
   "dependencies": {
     "@expo/ui": "~58.0.29",

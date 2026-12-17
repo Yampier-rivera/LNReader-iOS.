@@ -1,22 +1,23 @@
 import 'react-native-gesture-handler';
 import { registerRootComponent } from 'expo';
-import { AppRegistry, I18nManager } from 'react-native';
+import { AppRegistry, I18nManager, Platform } from 'react-native';
 import { i18n } from './src/i18n/translations';
 import { runHeadlessBackgroundTask } from './src/services/backgroundTasks';
 import { installJsCrashHandler } from './src/services/crashLogs/installJsCrashHandler';
+import App from './App';
 
 installJsCrashHandler();
 
-AppRegistry.registerHeadlessTask(
-  'LNReaderBackgroundTask',
-  () => runHeadlessBackgroundTask,
-);
+if (Platform.OS === 'android') {
+  AppRegistry.registerHeadlessTask(
+    'LNReaderBackgroundTask',
+    () => runHeadlessBackgroundTask,
+  );
+}
 
 const isRTL = i18n.locale.startsWith('ar') || i18n.locale.startsWith('he');
 I18nManager.allowRTL(isRTL);
 I18nManager.forceRTL(isRTL);
-
-import App from './App';
 
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,

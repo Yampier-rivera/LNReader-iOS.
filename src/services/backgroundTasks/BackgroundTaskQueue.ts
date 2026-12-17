@@ -40,6 +40,13 @@ export class BackgroundTaskQueue {
   private listeners = new Set<() => void>();
 
   constructor() {
+    NativeBackgroundTasks.setForegroundRunner?.(record =>
+      this.run(
+        record.id,
+        JSON.parse(record.payload) as BackgroundTask,
+        record.checkpoint,
+      ),
+    );
     DeviceEventEmitter.addListener(
       'LNReaderTaskInterrupted',
       ({ taskId, action }: { taskId: string; action: 'pause' | 'cancel' }) => {

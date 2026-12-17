@@ -1,5 +1,5 @@
 import { RefObject, useCallback, useEffect } from 'react';
-import { StatusBar } from 'react-native';
+import { Platform, StatusBar } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import {
   useChapterGeneralSettings,
@@ -23,7 +23,7 @@ const useFullscreenMode = (chromeHiddenRef: RefObject<boolean>) => {
   const setImmersiveMode = useCallback(() => {
     if (fullScreenMode) {
       StatusBar.setHidden(true);
-      NavigationBar.setHidden(true);
+      if (Platform.OS === 'android') NavigationBar.setHidden(true);
     } else {
       setStatusBarStyle(Color(backgroundColor));
       setNavigationBarStyle(Color(backgroundColor).isDark());
@@ -32,7 +32,7 @@ const useFullscreenMode = (chromeHiddenRef: RefObject<boolean>) => {
 
   const showStatusAndNavBar = useCallback(() => {
     StatusBar.setHidden(false);
-    NavigationBar.setHidden(false);
+    if (Platform.OS === 'android') NavigationBar.setHidden(false);
 
     if (fullScreenMode) {
       /**
@@ -49,14 +49,14 @@ const useFullscreenMode = (chromeHiddenRef: RefObject<boolean>) => {
     setImmersiveMode();
     return () => {
       StatusBar.setHidden(false);
-      NavigationBar.setHidden(false);
+      if (Platform.OS === 'android') NavigationBar.setHidden(false);
     };
   }, [setImmersiveMode]);
 
   useEffect(() => {
     const showAppBars = () => {
       StatusBar.setHidden(false);
-      NavigationBar.setHidden(false);
+      if (Platform.OS === 'android') NavigationBar.setHidden(false);
       setStatusBarStyle(theme);
       setNavigationBarStyle(theme.isDark);
     };

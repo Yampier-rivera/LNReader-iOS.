@@ -1,8 +1,8 @@
 {
   "expo": {
     "version": "2.1.5",
-    "name": "LNReader",
-    "slug": "LNReader",
+    "name": "LNReader iOS",
+    "slug": "lnreader-ios-port",
     "scheme": "lnreader",
     "icon": "./assets/native/ic_launcher.png",
     "plugins": [
@@ -98,16 +98,13 @@
         }
       ]
     },
-    "extra": {
-      "eas": {
-        "projectId": "3a63596f-e80c-4342-96b7-a8ac48910489"
-      }
-    },
     "ios": {
-      "bundleIdentifier": "com.rajarsheechatterjee.LNReader",
+      "bundleIdentifier": "org.lnreader.community.ios",
       "infoPlist": {
         "UIBackgroundModes": ["audio"]
-      }
+      },
+      "buildNumber": "1",
+      "supportsTablet": true
     }
   }
 }

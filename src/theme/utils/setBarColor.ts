@@ -1,10 +1,12 @@
-import { StatusBar } from 'react-native';
+import { Platform, StatusBar } from 'react-native';
 import { ThemeColors } from '@theme/types';
 import Color, { ColorInstance } from 'color';
 import { NavigationBar } from 'expo-navigation-bar';
 
 export const setNavigationBarStyle = (isDark: boolean) => {
-  NavigationBar.setStyle(isDark ? 'light' : 'dark');
+  if (Platform.OS === 'android') {
+    NavigationBar.setStyle(isDark ? 'light' : 'dark');
+  }
 };
 
 /**

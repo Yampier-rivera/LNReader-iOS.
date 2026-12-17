@@ -1,5 +1,6 @@
+import { readerAssetUrl } from '@screens/reader/utils/readerAssetUrl';
 import { StatusBar, StyleSheet } from 'react-native';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import WebView from 'react-native-webview';
 
 import {
@@ -88,18 +89,14 @@ const SettingsReaderWebView = ({
     updateSettings: updateTtsSettings,
   } = useTtsSession();
 
-  const assetsUriPrefix = useMemo(
-    () => (__DEV__ ? 'http://localhost:8081/assets' : 'file:///android_asset'),
-    [],
-  );
   const webViewCSS = `
-  <link rel="stylesheet" href="${assetsUriPrefix}/css/index.css">
-  <link rel="stylesheet" href="${assetsUriPrefix}/css/pageReader.css">
-  <link rel="stylesheet" href="${assetsUriPrefix}/css/toolWrapper.css">
-  <link rel="stylesheet" href="${assetsUriPrefix}/css/tts.css">
+  <link rel="stylesheet" href="${readerAssetUrl('css/index.css')}">
+  <link rel="stylesheet" href="${readerAssetUrl('css/pageReader.css')}">
+  <link rel="stylesheet" href="${readerAssetUrl('css/toolWrapper.css')}">
+  <link rel="stylesheet" href="${readerAssetUrl('css/tts.css')}">
     <style>
     :root {
-      --StatusBar-currentHeight: ${StatusBar.currentHeight};
+      --StatusBar-currentHeight: ${StatusBar.currentHeight ?? 0};
       --readerSettings-theme: ${readerSettings.theme};
       --readerSettings-padding: ${readerSettings.padding}px;
       --readerSettings-textSize: ${readerSettings.textSize}px;
@@ -124,9 +121,7 @@ const SettingsReaderWebView = ({
 
       @font-face {
         font-family: ${readerSettings.fontFamily};
-        src: url("file:///android_asset/fonts/${
-          readerSettings.fontFamily
-        }.ttf");
+        src: url("${readerAssetUrl('fonts/' + readerSettings.fontFamily + '.ttf')}");
       }
     </style>
 
@@ -266,11 +261,11 @@ const SettingsReaderWebView = ({
                   },
                 })}
               </script>
-              <script src="${assetsUriPrefix}/js/icons.js"></script>
-              <script src="${assetsUriPrefix}/js/van.js"></script>
-              <script src="${assetsUriPrefix}/js/text-vibe.js"></script>
-              <script src="${assetsUriPrefix}/js/core.js"></script>
-              <script src="${assetsUriPrefix}/js/index.js"></script>
+              <script src="${readerAssetUrl('js/icons.js')}"></script>
+              <script src="${readerAssetUrl('js/van.js')}"></script>
+              <script src="${readerAssetUrl('js/text-vibe.js')}"></script>
+              <script src="${readerAssetUrl('js/core.js')}"></script>
+              <script src="${readerAssetUrl('js/index.js')}"></script>
               <script>
                 ${customJS ?? readerSettings.customJS}
               </script>

@@ -1,3 +1,4 @@
+import { readerAssetUrl } from '@screens/reader/utils/readerAssetUrl';
 import React, {
   memo,
   useCallback,
@@ -159,10 +160,6 @@ const deviceInfoEmitter = new NativeEventEmitter<{
  * and pushed into the page, which also happens on every battery change event.
  */
 let lastKnownBatteryLevel = 0;
-
-const assetsUriPrefix = __DEV__
-  ? 'http://localhost:8081/assets'
-  : 'file:///android_asset';
 
 /** How long a chapter swap may take before the page is reloaded instead. */
 export const CHAPTER_SWAP_TIMEOUT_MS = 5000;
@@ -729,13 +726,13 @@ const WebViewReader: React.FC<WebViewReaderProps> = ({
           }">
             <head>
               <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-              <link rel="stylesheet" href="${assetsUriPrefix}/css/index.css">
-              <link rel="stylesheet" href="${assetsUriPrefix}/css/pageReader.css">
-              <link rel="stylesheet" href="${assetsUriPrefix}/css/toolWrapper.css">
-              <link rel="stylesheet" href="${assetsUriPrefix}/css/tts.css">
+              <link rel="stylesheet" href="${readerAssetUrl('css/index.css')}">
+              <link rel="stylesheet" href="${readerAssetUrl('css/pageReader.css')}">
+              <link rel="stylesheet" href="${readerAssetUrl('css/toolWrapper.css')}">
+              <link rel="stylesheet" href="${readerAssetUrl('css/tts.css')}">
               <style>
               :root {
-                --StatusBar-currentHeight: ${StatusBar.currentHeight}px;
+                --StatusBar-currentHeight: ${StatusBar.currentHeight ?? 0}px;
                 --readerSettings-theme: ${initialReaderSettings.theme};
                 --readerSettings-padding: ${initialReaderSettings.padding}px;
                 --readerSettings-textSize: ${initialReaderSettings.textSize}px;
@@ -768,9 +765,7 @@ const WebViewReader: React.FC<WebViewReaderProps> = ({
                 <style id="ln-font">
                 @font-face {
                   font-family: ${initialReaderSettings.fontFamily};
-                  src: url("file:///android_asset/fonts/${
-                    initialReaderSettings.fontFamily
-                  }.ttf");
+                  src: url("${readerAssetUrl('fonts/' + initialReaderSettings.fontFamily + '.ttf')}");
                 }
 				</style>
               <link rel="stylesheet" href="${pluginDir}/custom.css">
@@ -812,14 +807,14 @@ const WebViewReader: React.FC<WebViewReaderProps> = ({
                   strings: payload.strings,
                 })}
               </script>
-              <script src="${assetsUriPrefix}/js/polyfill-onscrollend.js"></script>
-              <script src="${assetsUriPrefix}/js/icons.js"></script>
-              <script src="${assetsUriPrefix}/js/van.js"></script>
-              <script src="${assetsUriPrefix}/js/text-vibe.js"></script>
-              <script src="${assetsUriPrefix}/js/core.js"></script>
-              <script src="${assetsUriPrefix}/js/search.js"></script>
-              <script src="${assetsUriPrefix}/js/index.js"></script>
-              <script src="${assetsUriPrefix}/js/textRemover.js"></script>
+              <script src="${readerAssetUrl('js/polyfill-onscrollend.js')}"></script>
+              <script src="${readerAssetUrl('js/icons.js')}"></script>
+              <script src="${readerAssetUrl('js/van.js')}"></script>
+              <script src="${readerAssetUrl('js/text-vibe.js')}"></script>
+              <script src="${readerAssetUrl('js/core.js')}"></script>
+              <script src="${readerAssetUrl('js/search.js')}"></script>
+              <script src="${readerAssetUrl('js/index.js')}"></script>
+              <script src="${readerAssetUrl('js/textRemover.js')}"></script>
               <script src="${pluginDir}/custom.js"></script>
               ${
                 shell.customJS
