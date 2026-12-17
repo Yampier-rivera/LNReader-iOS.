@@ -32,8 +32,12 @@ jobs:
         run: |
           pnpm run generate:env:release
           pnpm run generate:ios-reader-assets
-      - name: Generate native iOS project and install pods
-        run: pnpm exec expo prebuild --platform ios --clean --non-interactive
+      - name: Generate native iOS project
+        run: pnpm exec expo prebuild --platform ios --clean --no-install --non-interactive
+      - name: Install iOS pods
+        run: |
+          ruby -e "p='ios/Podfile'; s=File.read(p); s.sub!('  use_expo_modules!', %Q{  use_expo_modules!\n  pod 'GoogleUtilities', :modular_headers => true\n  pod 'RecaptchaInterop', :modular_headers => true}); File.write(p,s)"
+          cd ios && pod install
       - name: Build for iPhone without signing
         shell: bash
         run: |
